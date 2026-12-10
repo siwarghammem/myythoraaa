@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYTHORA — Lire ensemble, faire vivre chaque livre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-alt: #F2EBE0;
+      --ink: #131B2E;
+      --ink-muted: #4A5568;
+      --navy: #0F172A;
+      --gold: #C59B27;
+      --gold-soft: rgba(197, 155, 39, 0.14);
+      --border: #E2D9C8;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+      --accent-green: #1E6B52;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #131C31;
+      --surface-alt: #1A2540;
+      --ink: #F8FAFC;
+      --ink-muted: #CBD5E1;
+      --navy: #070B14;
+      --gold: #E5B942;
+      --gold-soft: rgba(229, 185, 66, 0.15);
+      --border: #263352;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --accent-green: #34D399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; letter-spacing: -0.01em; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 185, 66, 0.25);
+      color: #F8FAFC;
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #F8FAFC; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, #C59B27, #F3D06B);
+      color: #0F172A; display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.35rem;
+    }
+    .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.08em; }
+    nav ul { display: flex; list-style: none; gap: 1.15rem; flex-wrap: wrap; }
+    nav a { color: #CBD5E1; text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: #E5B942; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(229, 185, 66, 0.4);
+      color: #F8FAFC; padding: 0.45rem 0.9rem; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .theme-btn:hover { background: #E5B942; color: #0F172A; }
+
+    .hero {
+      background: radial-gradient(circle at top right, #1E293B 0%, #0F172A 65%);
+      color: #F8FAFC; padding: 4.5rem 1.5rem 4rem; border-bottom: 3px solid var(--gold);
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .badge {
+      display: inline-block; background: rgba(229, 185, 66, 0.16);
+      border: 1px solid rgba(229, 185, 66, 0.45); color: #F3D06B;
+      padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1.2rem;
+    }
+    .hero h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 1.05; margin-bottom: 0.6rem; letter-spacing: 0.06em; }
+    .hero .slogan { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.4rem, 3vw, 2rem); color: #F3D06B; margin-bottom: 1rem; }
+    .hero .subtitle { max-width: 720px; color: #CBD5E1; font-size: 1.05rem; margin-bottom: 2.5rem; }
+
+    .glance-card {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(229, 185, 66, 0.3);
+      border-radius: 16px; padding: 1.75rem; backdrop-filter: blur(8px);
+    }
+    .glance-title { font-size: 1.35rem; color: #F3D06B; margin-bottom: 1.1rem; }
+    .glance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
+    .glance-item { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 1rem 1.15rem; }
+    .glance-item span { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #E5B942; font-weight: 700; margin-bottom: 0.35rem; }
+    .glance-item p { font-size: 0.92rem; color: #E2E8F0; }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; display: flex; flex-direction: column; gap: 3.5rem; }
+    .step-section { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 2.2rem; box-shadow: var(--shadow); }
+    .step-header { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.6rem; flex-wrap: wrap; }
+    .step-num { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); font-weight: 700; font-size: 0.82rem; padding: 0.3rem 0.75rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .step-header h2 { font-size: 1.95rem; color: var(--ink); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .info-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem; }
+    .info-box h3 { font-size: 1.35rem; color: var(--gold); margin-bottom: 0.5rem; }
+    .info-box p, .info-box li { font-size: 0.95rem; color: var(--ink); }
+    .info-box ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+
+    .highlight-banner { margin-top: 1.35rem; background: var(--gold-soft); border-left: 4px solid var(--gold); padding: 1.15rem 1.35rem; border-radius: 0 12px 12px 0; font-size: 0.96rem; }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1.35rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.93rem; }
+    th { background: var(--navy); color: #F3D06B; padding: 0.9rem 1.1rem; font-weight: 600; }
+    td { padding: 0.85rem 1.1rem; border-top: 1px solid var(--border); }
+    tr:nth-child(even) td { background: var(--surface-alt); }
+
+    .flow-diagram { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; margin-top: 0.5rem; }
+    .flow-node { width: 100%; max-width: 760px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.3rem; transition: transform 0.2s, border-color 0.2s; }
+    .flow-node:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .flow-node.controller { border-left: 5px solid #C53030; }
+    .flow-node.result { border-left: 5px solid var(--gold); background: var(--gold-soft); }
+    .flow-arrow { color: var(--gold); font-weight: 700; font-size: 1.25rem; line-height: 1; }
+
+    .simulator { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-top: 1.3rem; }
+    .sim-controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+    .sim-controls select, .sim-btn { padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem; }
+    .sim-controls select { background: var(--surface); color: var(--ink); }
+    .sim-btn { background: var(--navy); color: #F3D06B; border-color: var(--gold); font-weight: 600; cursor: pointer; }
+    .sim-btn:hover { opacity: 0.92; }
+    .chat-bubble { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; margin-top: 0.75rem; }
+    .chat-meta { font-size: 0.78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-bottom: 0.35rem; }
+
+    .checklist { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.85rem; }
+    .checklist li { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; display: flex; align-items: center; gap: 0.75rem; font-size: 0.94rem; }
+    .check-box { width: 22px; height: 22px; border-radius: 6px; background: var(--accent-green); color: #FFFFFF; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+
+    footer { text-align: center; padding: 2rem 1.5rem; background: var(--navy); color: #94A3B8; font-size: 0.88rem; border-top: 1px solid rgba(229, 185, 66, 0.25); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-icon">M</div>
+        <span class="brand-name">MYTHORA</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#etape1">1. Idée</a></li>
+          <li><a href="#etape2">2. Fonctionnalités</a></li>
+          <li><a href="#etape3">3. Approche IA</a></li>
+          <li><a href="#etape4">4. Données</a></li>
+          <li><a href="#etape5">5. Schéma</a></li>
+          <li><a href="#etape6">6. Scénario</a></li>
+          <li><a href="#etape7">7. Éthique</a></li>
+          <li><a href="#checklist">Checklist</a></li>
+        </ul>
+      </nav>
+      <button class="theme-btn" id="themeToggle" aria-label="Changer le thème">Mode Sombre</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="badge">Idéation et IA en Marketing Digital</div>
+      <h1>MYTHORA</h1>
+      <p class="slogan">« Lire ensemble, faire vivre chaque livre. »</p>
+      <p class="subtitle">De l'idéation à la conception d'une application intelligente : le réseau social littéraire propulsé par une architecture multi-agents et RAG sans spoiler.</p>
+
+      <div class="glance-card">
+        <h2 class="glance-title">Fiche idée en un coup d'œil</h2>
+        <div class="glance-grid">
+          <div class="glance-item">
+            <span>Idée</span>
+            <p>Réseau social littéraire avec IA (et non une librairie en ligne) : suivre ses lectures, discuter en communauté, poser des questions à Book AI sans spoiler, prêter / échanger / vendre des livres physiques.</p>
+          </div>
+          <div class="glance-item">
+            <span>Cible</span>
+            <p>Lecteurs de tous âges : enfants (avec un parent), adolescents, adultes.</p>
+          </div>
+          <div class="glance-item">
+            <span>Approche IA</span>
+            <p>Multi-agents + RAG</p>
+          </div>
+          <div class="glance-item">
+            <span>Fonctionnalités</span>
+            <p>1. Book AI sans spoiler, adapté à l'âge &bull; 2. Communautés par genre &bull; 3. Prêt, échange et vente de livres entre membres</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="step-section" id="etape1">
+      <div class="step-header">
+        <span class="step-num">Étape 1</span>
+        <h2>Du problème à l'idée</h2>
+      </div>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Problème</h3>
+          <p>Les lecteurs utilisent des outils séparés : une application pour suivre leurs lectures, des réseaux sociaux pour discuter, des librairies pour acheter. Ils ont du mal à discuter d'un livre sans se faire spoiler, et leurs livres déjà lus restent inutilisés alors qu'ils pourraient circuler.</p>
+        </div>
+        <div class="info-box">
+          <h3>Cible (Trois espaces dédiés)</h3>
+          <ul>
+            <li><strong>Enfants (moins de 13 ans) :</strong> compte géré par un parent, sans messagerie ni vente.</li>
+            <li><strong>Adolescents (13 à 17 ans) :</strong> communautés adaptées, prêt et échange avec accord parental.</li>
+            <li><strong>Adultes :</strong> accès à toutes les fonctionnalités.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Solution</h3>
+          <p>MYTHORA est un réseau social littéraire alimenté par l'IA. Il permet d'organiser ses lectures, de discuter dans des communautés par genre, d'interroger Book AI (réponses sans spoiler selon le chapitre lu) et de prêter, échanger ou vendre des livres physiques entre membres.</p>
+        </div>
+        <div class="info-box">
+          <h3>Nom & Identité</h3>
+          <p><strong>MYTHORA :</strong> nom court qui évoque les mythes et l'imaginaire.<br><strong>Slogan :</strong> « Lire ensemble, faire vivre chaque livre. »</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-section" id="etape2">
+      <div class="step-header">
+        <span class="step-num">Étape 2</span>
+        <h2>Fonctionnalités et originalité</h2>
+      </div>
+      <p style="margin-bottom: 1.2rem; color: var(--ink-muted);">Une fonctionnalité est un service concret rendu à l'utilisateur.</p>
+      <div class="grid-3">
+        <div class="info-box">
+          <h3>1. Book AI sans spoiler</h3>
+          <p>Résume un livre, explique les personnages et les événements, recommande des livres similaires, en tenant compte du chapitre où l'utilisateur en est et de son âge.</p>
+        </div>
+        <div class="info-box">
+          <h3>2. Communautés par genre</h3>
+          <p>Fantasy, Romance, Thriller, Mystery, Science-Fiction, Young Adult... pour discuter, donner des avis et débattre entre passionnés.</p>
+        </div>
+        <div class="info-box">
+          <h3>3. Prêt, échange et vente</h3>
+          <p>Donner une seconde vie aux livres physiques entre membres, avec système d'évaluation et de réputation après chaque transaction.</p>
+        </div>
+      </div>
+      <div class="highlight-banner">
+        <strong>Originalité & Valeur ajoutée :</strong> Contrairement à un simple suivi de lecture (type Goodreads) ou à un chatbot généraliste, MYTHORA combine communauté + IA + circulation physique des livres. Book AI connaît la progression de lecture de l'utilisateur et ne révèle jamais la suite ; l'originalité vient de cette valeur ajoutée, pas seulement de l'utilisation de l'IA.
+      </div>
+    </section>
+
+    <section class="step-section" id="etape3">
+      <div class="step-header">
+        <span class="step-num">Étape 3</span>
+        <h2>Choisir et justifier l'approche IA</h2>
+      </div>
+      <div class="info-box" style="margin-bottom: 1.25rem;">
+        <h3>Choix pour MYTHORA : Multi-agents + RAG</h3>
+        <p><strong>RAG (Retrieval-Augmented Generation) :</strong> il fournit à l'IA les informations fiables : métadonnées et résumés autorisés des livres, fiches d'adaptations, règles de la plateforme (âge, spoilers, droits d'auteur).</p>
+      </div>
+      <div class="grid-3">
+        <div class="info-box">
+          <h3>Agent Conseiller</h3>
+          <p>Comprend la demande de l'utilisateur et recherche les informations pertinentes dans la base de livres et le RAG.</p>
+        </div>
+        <div class="info-box">
+          <h3>Agent Rédacteur</h3>
+          <p>Formule la réponse de manière claire, engageante et parfaitement adaptée au niveau de langage et à l'âge du lecteur.</p>
+        </div>
+        <div class="info-box">
+          <h3>Agent Contrôleur</h3>
+          <p>Vérifie strictement l'absence de spoiler par rapport au chapitre lu ainsi que la conformité à l'âge et aux droits d'auteur.</p>
+        </div>
+      </div>
+      <div class="highlight-banner">
+        <strong>Pourquoi ce choix ?</strong> On a besoin à la fois de connaissances précises (livres, règles) et de missions spécialisées qui se coordonnent. Un agent unique reste possible pour le MVP si la coordination n'apporte pas de gain suffisant.
+      </div>
+    </section>
+
+    <section class="step-section" id="etape4">
+      <div class="step-header">
+        <span class="step-num">Étape 4</span>
+        <h2>Données, connaissances et outils</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Données</th>
+              <th>Source</th>
+              <th>Utilité</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Âge, goûts, genres préférés</td>
+              <td>Formulaire d'inscription et profil</td>
+              <td>Personnaliser et adapter le contenu à l'âge</td>
+            </tr>
+            <tr>
+              <td>Progression de lecture (chapitre)</td>
+              <td>Étagères de l'utilisateur</td>
+              <td>Éviter les spoilers</td>
+            </tr>
+            <tr>
+              <td>Informations sur les livres et les éditions</td>
+              <td>Open Library, Google Books</td>
+              <td>Vérifier les faits</td>
+            </tr>
+            <tr>
+              <td>Films et séries adaptés</td>
+              <td>TMDB</td>
+              <td>Rubrique Adaptations</td>
+            </tr>
+            <tr>
+              <td>Résumés autorisés et règles de la plateforme (RAG)</td>
+              <td>Documents de MYTHORA</td>
+              <td>Respecter les règles</td>
+            </tr>
+            <tr>
+              <td>Annonces de prêt, échange, vente</td>
+              <td>Base de données de la plateforme</td>
+              <td>Mettre en relation les membres</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-3">
+        <div class="info-box">
+          <h3>Modèle IA</h3>
+          <p>Un modèle de langage (LLM), par exemple GPT ou Gemini, pour analyser les requêtes et rédiger les réponses.</p>
+        </div>
+        <div class="info-box">
+          <h3>Outils</h3>
+          <p>Consultation de la base de livres et de la progression, recherche documentaire (RAG), recherche de livres similaires.</p>
+        </div>
+        <div class="info-box">
+          <h3>Principe directeur</h3>
+          <p>Identifier les ressources nécessaires à chaque fonctionnalité, sans imposer une technologie inutile.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-section" id="etape5">
+      <div class="step-header">
+        <span class="step-num">Étape 5</span>
+        <h2>Schéma de fonctionnement</h2>
+      </div>
+      <div class="flow-diagram">
+        <div class="flow-node"><strong>1. Entrées :</strong> question de l'utilisateur, livre concerné, âge, progression de lecture</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node"><strong>2. Agent conseiller :</strong> consulte la base de livres et le RAG (résumés autorisés, règles), puis détermine les informations utiles</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node"><strong>3. Agent rédacteur :</strong> transforme les informations récupérées en réponse claire, au bon niveau de langage selon l'âge</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node controller"><strong>4. Agent contrôleur :</strong> vérifie l'absence de spoiler (chapitre lu), la conformité à l'âge et aux droits d'auteur ; renvoie au rédacteur si nécessaire</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node"><strong>5. Validation humaine :</strong> signalement par l'utilisateur et modération en cas de doute</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-node result"><strong>6. Résultat :</strong> réponse ou recommandation sans spoiler, prête à être lue</div>
+      </div>
+    </section>
+
+    <section class="step-section" id="etape6">
+      <div class="step-header">
+        <span class="step-num">Étape 6</span>
+        <h2>Scénario concret d'utilisation</h2>
+      </div>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Parcours de la lectrice</h3>
+          <p style="margin-bottom: 0.6rem;">Une lectrice lit un roman de fantasy et en est au <strong>chapitre 5</strong>.</p>
+          <ol style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem;">
+            <li>Elle ouvre Book AI et demande : <em>« Qui est le personnage mystérieux ? »</em></li>
+            <li>MYTHORA consulte sa progression (chapitre 5) et les informations autorisées sur le livre (données fictives).</li>
+            <li>Le conseiller trouve l'information, le rédacteur prépare la réponse et le contrôleur vérifie qu'aucun événement postérieur au chapitre 5 n'est révélé.</li>
+            <li>Book AI répond, propose un livre similaire, et indique qu'un membre de sa ville peut le lui prêter. Elle valide la demande de prêt.</li>
+          </ol>
+        </div>
+
+        <div class="simulator">
+          <h3 class="serif" style="font-size: 1.4rem; color: var(--gold); margin-bottom: 0.6rem;">Simulateur Book AI (Test anti-spoiler)</h3>
+          <div class="sim-controls">
+            <label for="chapterSelect"><strong>Progression :</strong></label>
+            <select id="chapterSelect">
+              <option value="5" selected>Chapitre 5 (Scénario du document)</option>
+              <option value="12">Chapitre 12 (Révélation intermédiaire)</option>
+              <option value="25">Chapitre 25 (Livre terminé)</option>
+            </select>
+            <button class="sim-btn" id="askBtn">Demander : « Qui est le personnage mystérieux ? »</button>
+          </div>
+          <div class="chat-bubble" id="aiResponseBox">
+            <div class="chat-meta">Book AI &bull; Contrôleur Validé (Chapitre 5)</div>
+            <p>« À ce stade du livre, ce personnage n'a pas encore révélé ses intentions. Je ne peux pas t'en dire plus sans spoiler. Veux-tu un livre similaire ? »</p>
+            <p style="margin-top: 0.5rem; font-size: 0.88rem; color: var(--accent-green); font-weight: 600;">&#10003; Disponible en prêt dans votre ville auprès d'un membre vérifié.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-section" id="etape7">
+      <div class="step-header">
+        <span class="step-num">Étape 7</span>
+        <h2>Contraintes et responsabilité</h2>
+      </div>
+      <div class="grid-2">
+        <div class="info-box">
+          <h3>Contrainte technique ou économique</h3>
+          <p><strong>Risque :</strong> Les appels répétés au modèle IA augmentent les coûts.</p>
+          <p style="margin-top: 0.6rem;"><strong>Mesures :</strong> Limiter les traitements redondants (cache des réponses fréquentes), fixer des limites de débit par utilisateur et n'appeler le modèle que lorsque c'est nécessaire.</p>
+        </div>
+        <div class="info-box">
+          <h3>Enjeu éthique</h3>
+          <p><strong>Risques :</strong> Book AI peut révéler un spoiler, donner une information inexacte, reproduire des extraits protégés par le droit d'auteur, ou exposer un mineur à un contenu inadapté.</p>
+          <p style="margin-top: 0.6rem;"><strong>Mesures :</strong> Vérification par l'agent contrôleur, sources autorisées uniquement (RAG), aucun long extrait protégé, filtres selon l'âge, compte parent pour les enfants, pas de messagerie ni de paiement pour les mineurs, signalement et modération, et validation humaine en cas de doute.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step-section" id="checklist">
+      <div class="step-header">
+        <span class="step-num">Validation</span>
+        <h2>Checklist finale</h2>
+      </div>
+      <ul class="checklist">
+        <li><span class="check-box">&#10003;</span> Problème, cible et solution clairement nommés (MYTHORA)</li>
+        <li><span class="check-box">&#10003;</span> Trois fonctionnalités et une valeur ajoutée</li>
+        <li><span class="check-box">&#10003;</span> Approche IA adaptée et justifiée (multi-agents + RAG)</li>
+        <li><span class="check-box">&#10003;</span> Données, sources et outils identifiés</li>
+        <li><span class="check-box">&#10003;</span> Schéma avec entrées, rôles, interactions et résultat</li>
+        <li><span class="check-box">&#10003;</span> Scénario concret d'utilisation</li>
+        <li><span class="check-box">&#10003;</span> Contrainte technique et enjeu éthique avec mesures</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    MYTHORA &mdash; « Lire ensemble, faire vivre chaque livre. » &bull; Idéation et IA en Marketing Digital
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'light' ? 'Mode Sombre' : 'Mode Clair';
+    });
+
+    const askBtn = document.getElementById('askBtn');
+    const chapterSelect = document.getElementById('chapterSelect');
+    const aiResponseBox = document.getElementById('aiResponseBox');
+
+    const responses = {
+      "5": {
+        meta: "Book AI • Contrôleur Validé (Chapitre 5)",
+        text: "« À ce stade du livre, ce personnage n'a pas encore révélé ses intentions. Je ne peux pas t'en dire plus sans spoiler. Veux-tu un livre similaire ? »",
+        extra: "✓ Disponible en prêt dans votre ville auprès d'un membre vérifié."
+      },
+      "12": {
+        meta: "Book AI • Contrôleur Validé (Chapitre 12)",
+        text: "« Au chapitre 12, on sait désormais qu'il est l'ancien archiviste de la Citadelle, mais son véritable objectif reste encore caché. Je préserve la suite de l'intrigue ! »",
+        extra: "✓ Suggestion : « Les Chroniques de l'Aube » (disponible à l'échange)."
+      },
+      "25": {
+        meta: "Book AI • Livre terminé (Chapitre 25)",
+        text: "« Maintenant que tu as terminé le roman : il s'agissait de l'héritier légitime du royaume veillant secrètement sur l'équilibre des deux mondes. Veux-tu rejoindre la communauté Fantasy pour en débattre ? »",
+        extra: "✓ Accès débloqué au salon de discussion sans restriction de spoiler."
+      }
+    };
+
+    askBtn.addEventListener('click', () => {
+      const ch = chapterSelect.value;
+      const data = responses[ch];
+      aiResponseBox.innerHTML = `
+        <div class="chat-meta">${data.meta}</div>
+        <p>${data.text}</p>
+        <p style="margin-top: 0.5rem; font-size: 0.88rem; color: var(--accent-green); font-weight: 600;">${data.extra}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
